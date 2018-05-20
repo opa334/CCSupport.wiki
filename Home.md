@@ -1,0 +1,84 @@
+# CCSupport Documentation
+
+In iOS 11 the control center has massively changed and is now pretty much modular.
+There are now also Private Frameworks (ControlCenterUI, ControlCenterUIKit, ControlCenterServices) available for what Flipswitch used to do, therefore it is no longer needed.
+
+CCSupport serves as a support tweak for tweak developers to create their own modules for the Control Center.
+It mainly disables imposed whitelist restrictions and adds /Library/ControlCenter/Bundles to the directories from which modules are loaded.
+
+
+# Developing Modules
+
+## Theos Setup
+
+Because we will be using Private Frameworks that are only available in iOS 11, it is important to use a modified version of the iOS 11.2 SDK found [here](https://github.com/theos/sdks).
+
+I have created a theos template to simplify the initial project setup, a script to install it (alongside a few required headers) is available [here](https://github.com/opa334/CCSupportModuleTemplate).
+
+Just clone / download the repo and run the install.sh script (you may need to run chmod +x on it first). Note that if you have installed theos inside a directory that you don't own, you will need to use sudo to execute it.
+
+
+## Project Setup
+
+After installing the template above, running `nic.pl` should output an additional option to create a Control Center module. Use it to create a new project. I have added comments that should hopefully explain the basics.
+
+Depending on what the goal of your module is, you may want to change the class that your module inherits from, possible classes for that are documented below.
+
+
+## Project Resources
+
+An `Info.plist` file is required and contains information about the module, see below for keys to utilize.
+
+The `SettingsIcon.png` file will be displayed next to the name of your module in settings. Other icons can also be added to utilize them inside your module code.
+
+Ideally you should provide two files for every icon you use, `<filename>@2x.png` and `<filename>@3x.png`, e.g. you would provide `SettingsIcon@2x.png` and `SettingsIcon@3x.png`
+
+### Icon Resolutions
+
+| Type | Recommended @2x Resolution | Recommended @3x Resolution |
+| ------------- | ------------- | ------------- |
+| Settings Icon | 58 * 58 | 87 * 87 |
+| Module Icon | 70 * 96 | 105 * 144 |
+
+For further reference, see [Apples Guidelines](https://developer.apple.com/ios/human-interface-guidelines/icons-and-images/image-size-and-resolution/).
+
+### Localization
+
+If you want to provide localized module names, you can create lproj directories (like en.lproj, de.lproj, etc.) and put InfoPlist.strings files into them. These should contain CFBundleDisplayName as the key and the respective localization as the value.
+
+
+## Info.plist Keys
+
+### Keys provided by Apple
+
+| Key  | Description | Value Type | Class Availability
+| ------------- | ------------- | ------------- | ------------- |
+| CFBundleIdentifier | Bundle identifier of the module  | String | All |
+| CFBundleName | Internal name of the module (will be displayed in settings if CFBundleDisplayName does not exist). | String | All |
+| CFBundleDisplayName | Display name of the module, will be displayed in settings next to the icon. | String | All |
+| NSPrincipalClass | Name of class that implements the module. | String | All |
+| SBIconVisibilityDefaultVisible | Appears to be related to the mute module being hidden on iPhones. | BOOL | All |
+| SBIconVisibilitySetByAppPreference | Appears to be related to the mute module being hidden on iPhones. | BOOL | All |
+| CCAssociatedBundleIdentifier | Bundle identifier of the app that gets opened when tapping the module. | String | CCUIAppLauncherModule |
+| CCLaunchURL | Launch argument that the app will be launched with. | String | CCUIAppLauncherModule |
+| CCSupportsApplicationShortcuts | Related to 3D Touch? | BOOL | ? |
+
+NOTE: Only contains important keys, an example `Info.plist` is provided by the template.
+
+### Keys provided by CCSupport
+
+| Key  | Description | Value Type | Introduced in Version | Example |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| CCSModuleSize  | Specifies the size of the module. It should contain two dictionaries called Portrait and Landscape which both should contain a Width key and a Height key. These are both integer values that resemble the amount of space used in the Control Center grid. If this key does not exists, a default size of 1x1 will be used. | Dictionary  | 1.1 | [1](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Resources/Info.plist#L38) |
+| CCSGetModuleSizeAtRuntime  | Another way of specifying a custom size for your module. This one will call the `- (CCUILayoutSize)moduleSizeForOrientation:(int)orientation` method of your principal class after a respring, if it is implemented. If you want to force reload the size without a respring, post a "com.opa334.ccsupport/ReloadSizes" notification on the darwin notification center like [this](https://gist.github.com/opa334/1a8a0ad079a86628dfdc27e65ad2be7a). CCUILayoutSize is a C Struct and you need to `#import <ControlCenterUI/ControlCenterUI-Structs.h>` to use it. The size for your module is expected to be returned. Orientation will be 0 for Portrait and 1 for Landscape. The CCSModuleSize will be ignored when this is set to true. | BOOL  | 1.1 | [1](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Resources/Info.plist#L36), [2](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/SmileyModule.m#L7), [3](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Preferences/Resources/Root.plist#L37) |
+
+
+## Available Module Classes
+
+| Class  | Description | Example
+| ------------- | ------------- | ------------- |
+| CCUIAppLauncherModule | Used for simple app launchers. No implementation is needed, just set this as the NSPrincipalClass and also set CCAssociatedBundleIdentifier and CCLaunchURL (see above). Note that this uses the file `AppIcon.png` for the module icon. | Calculator Module, [CydiaLauncher](https://github.com/opa334/CCSupportModuleExamples/tree/master/CydiaLauncherModule)
+| CCUIToggleModule | Used for toggles (Template uses this as default). | Orientation Lock Module, [Smiley Module](https://github.com/opa334/CCSupportModuleExamples/tree/master/SmileyModule)
+| CCUIContentModule | Use this as a protocol of an NSObject create a custom module from scratch. | Connectivity Module
+
+NOTE: For more classes you can use, have a look at the headers [here](http://developer.limneos.net/?ios=11.1.2&framework=ControlCenterUIKit.framework).
