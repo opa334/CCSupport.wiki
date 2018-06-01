@@ -81,6 +81,6 @@ NOTE: Only contains important keys, an example `Info.plist` is provided by the t
 | ------------- | ------------- | ------------- |
 | CCUIAppLauncherModule | Used for simple app launchers. No implementation is needed, just set this as the NSPrincipalClass and also set CCAssociatedBundleIdentifier and CCLaunchURL (see above). Note that this uses the file `AppIcon.png` for the module icon. | Calculator Module, [CydiaLauncher](https://github.com/opa334/CCSupportModuleExamples/tree/master/CydiaLauncherModule)
 | CCUIToggleModule | Used for toggles (Template uses this as default). | Orientation Lock Module, [Smiley Module](https://github.com/opa334/CCSupportModuleExamples/tree/master/SmileyModule)
-| CCUIContentModule | Use this as a protocol of NSObject to create a custom module from scratch. | Connectivity Module
+| CCUIContentModule | Use this as a protocol of NSObject to create a custom module from scratch. Check out the [Power Module readme](https://github.com/Muirey03/PowerModule/blob/master/README.md) for more detailed instructions. | Connectivity Module, [Power Module](https://github.com/Muirey03/PowerModule) (Thanks to Muirey03)
 
 NOTE: For more classes you can use, have a look at the headers [here](http://developer.limneos.net/?ios=11.1.2&framework=ControlCenterUIKit.framework).
