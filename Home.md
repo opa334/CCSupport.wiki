@@ -1,7 +1,7 @@
 # CCSupport Documentation
 
 In iOS 11 the control center has massively changed and is now pretty much modular.
-There are now also Private Frameworks (ControlCenterUI, ControlCenterUIKit, ControlCenterServices) available for what Flipswitch used to do, therefore it is no longer needed.
+Some Private Frameworks (ControlCenterUI, ControlCenterUIKit, ControlCenterServices) were added that can be used to create custom modules.
 
 CCSupport serves as a support tweak for tweak developers to create their own modules for the Control Center.
 It mainly disables imposed whitelist restrictions and adds /Library/ControlCenter/Bundles to the directories from which modules are loaded.
