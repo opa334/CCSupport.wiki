@@ -46,7 +46,7 @@ For further reference, see [Apples Guidelines](https://developer.apple.com/ios/h
 
 ### Localization
 
-If you want to provide localized module names, you can create lproj directories (like en.lproj, de.lproj, etc.) and put InfoPlist.strings files into them. These should contain CFBundleDisplayName as the key and the respective localization as the value.
+If you want to provide localized module names, you can create lproj directories (like en.lproj, de.lproj, etc.) inside the Resources directory and put InfoPlist.strings files into them. These should contain CFBundleDisplayName as the key and the respective localization as the value.
 
 
 ## Info.plist Keys
@@ -58,7 +58,7 @@ If you want to provide localized module names, you can create lproj directories 
 | CFBundleIdentifier | Bundle identifier of the module  | String | All |
 | CFBundleName | Internal name of the module (will be displayed in settings if CFBundleDisplayName does not exist). | String | All |
 | CFBundleDisplayName | Display name of the module, will be displayed in settings next to the icon. | String | All |
-| NSPrincipalClass | Name of class that implements the module. | String | All |
+| NSPrincipalClass | Name of the class that implements the module. | String | All |
 | SBIconVisibilityDefaultVisible | Appears to be related to the mute module being hidden on iPhones. | BOOL | All |
 | SBIconVisibilitySetByAppPreference | Appears to be related to the mute module being hidden on iPhones. | BOOL | All |
 | CCAssociatedBundleIdentifier | Bundle identifier of the app that gets opened when tapping the module. | String | CCUIAppLauncherModule |
@@ -72,7 +72,8 @@ NOTE: Only contains important keys, an example `Info.plist` is provided by the t
 | Key  | Description | Value Type | Introduced in Version | Example |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | CCSModuleSize  | Specifies the size of the module. It should contain two dictionaries called Portrait and Landscape which both should contain a Width key and a Height key. These are both integer values that resemble the amount of space used in the Control Center grid. If this key does not exists, a default size of 1x1 will be used. | Dictionary  | 1.1 | [1](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Resources/Info.plist#L38) |
-| CCSGetModuleSizeAtRuntime  | Another way of specifying a custom size for your module. This one will call the `- (CCUILayoutSize)moduleSizeForOrientation:(int)orientation` method of your principal class after a respring, if it is implemented. If you want to force reload the size without a respring, post a "com.opa334.ccsupport/ReloadSizes" notification on the darwin notification center like [this](https://gist.github.com/opa334/1a8a0ad079a86628dfdc27e65ad2be7a). CCUILayoutSize is a C Struct and you need to `#import <ControlCenterUI/ControlCenterUI-Structs.h>` to use it. The size for your module is expected to be returned. Orientation will be 0 for Portrait and 1 for Landscape. The CCSModuleSize will be ignored when this is set to true. | BOOL  | 1.1 | [1](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Resources/Info.plist#L36), [2](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/SmileyModule.m#L7), [3](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Preferences/Resources/Root.plist#L37) |
+| CCSGetModuleSizeAtRuntime  | Another way of specifying a custom size for your module. This one will call the `- (CCUILayoutSize)moduleSizeForOrientation:(int)orientation` method of your principal class after a respring, if it is implemented. If you want to force reload the size without a respring, post a "com.opa334.ccsupport/ReloadSizes" notification on the darwin notification center like [this](https://gist.github.com/opa334/1a8a0ad079a86628dfdc27e65ad2be7a). CCUILayoutSize is a C Struct and you need to `#import <ControlCenterUI/ControlCenterUI-Structs.h>` to use it. The size for your module is expected to be returned. Orientation will be 0 for Portrait and 1 for Landscape. The CCSModuleSize will be ignored when this is set to true. | BOOL  | 1.1 | [1](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Resources/Info.plist#L36), [2](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/SmileyModule.m#L7), [3](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Resources/ModulePrefs.plist#L37) |
+| CCSPreferencesRootListController | A method to add a preference page directly to your module. Implement a PSListController subclass in your module (similar to PreferenceLoader) and set this key to it's name. If this key and the class exist, pressing your module under Settings -> Control Center -> Customize Controls will open your PSListController. This needs to be a completely unique name (meaning that if another module uses the same name, you will run into issues). | String | 1.2 | [Demo Video](https://twitter.com/opa334dev/status/1094006469224214533), [1](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/Resources/Info.plist#L55), [2](https://github.com/opa334/CCSupportModuleExamples/blob/master/SmileyModule/SmileyModuleRootListController.m#L3) |
 
 
 ## Available Module Classes
