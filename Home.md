@@ -93,3 +93,9 @@ NOTE: For more classes you can use, have a look at the headers [here](http://dev
 After completing the Theos Setup above, running `nic.pl` should give you an option to create a CCSupport module provider (`iphone/ccsupport_module_provider-11up`). Use it to create a new project. I have added comments that should hopefully explain the basics.
 
 A module provider is essentially a class that conforms to the [CCSModuleProvider](https://gist.github.com/opa334/4f52e37563cc723355167d6dde53c5fb) protocol.
+
+The module instances (objects of a class that conforms to CCUIContentModule) should be returned by the `- (id)moduleInstanceForModuleIdentifier:(NSString*)identifier` method.
+
+For provided modules, CCSGetModuleSizeAtRuntime is assumed to always be true, so you can just implement `- (CCUILayoutSize)moduleSizeForOrientation:(int)orientation` inside the module instance if you want the module to have a custom size.
+
+The preferences root controller can be supplied by implementing the `- (id)listControllerForModuleIdentifier:(NSString*)identifier` method on your module provider.
