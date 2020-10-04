@@ -103,3 +103,5 @@ For provided modules, CCSGetModuleSizeAtRuntime is assumed to always be true, so
 The preferences root controller can be supplied by implementing the `- (id)listControllerForModuleIdentifier:(NSString*)identifier` method on your module provider.
 
 When the modules provided by your module provider change, you can post a `com.opa334.ccsupport/ReloadProviders` notification on the darwin notification center, which will cause CCSupport to reload all providers (e.g. `numberOfProvidedModules`, `moduleInstanceForModuleIdentifier`, etc. will be called again).
+
+See [Smiley Provider](https://github.com/opa334/CCSupportExamples/tree/master/SmileyProvider) for an example.
