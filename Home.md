@@ -94,8 +94,12 @@ After completing the Theos Setup above, running `nic.pl` should give you an opti
 
 A module provider is essentially a class that conforms to the [CCSModuleProvider](https://gist.github.com/opa334/4f52e37563cc723355167d6dde53c5fb) protocol.
 
-The module instances (objects of a class that conforms to CCUIContentModule) should be returned by the `- (id)moduleInstanceForModuleIdentifier:(NSString*)identifier` method.
+`- (NSUInteger)numberOfProvidedModules` should return the number of modules that your provider provides, after the call to that, `- (NSString*)identifierForModuleAtIndex:(NSUInteger)index` will be fired for index = 0 ... number-1 and you should provide a unique identifier for each module.
+
+The module instances (objects of a class that conforms to CCUIContentModule, see above) should be returned by the `- (id)moduleInstanceForModuleIdentifier:(NSString*)identifier` method.
 
 For provided modules, CCSGetModuleSizeAtRuntime is assumed to always be true, so you can just implement `- (CCUILayoutSize)moduleSizeForOrientation:(int)orientation` inside the module instance if you want the module to have a custom size.
 
 The preferences root controller can be supplied by implementing the `- (id)listControllerForModuleIdentifier:(NSString*)identifier` method on your module provider.
+
+When the modules provided by your module provider change, you can post a `com.opa334.ccsupport/ReloadProviders` notification on the darwin notification center, which will cause CCSupport to reload all providers (e.g. `numberOfProvidedModules`, `moduleInstanceForModuleIdentifier`, etc. will be called again).
