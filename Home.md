@@ -11,11 +11,11 @@ It mainly disables imposed whitelist restrictions and adds /Library/ControlCente
 
 ## Theos Setup
 
-Because we will be using Private Frameworks that are only available in iOS 11, it is important to use a modified version of the iOS 11.2 SDK found [here](https://github.com/theos/sdks).
+Because we will be using Private Frameworks that are only available in iOS 11, it is important to use a patched sdk, which can be found [here](https://github.com/theos/sdks) or [here]().
 
 This SDK only appears to work for some people, but not for others. If you can't get it to work, please skip this and the next step and just use the [SiloToggleModule](https://github.com/ioscreatix/SiloToggleModule), which can be compiled by any SDK because it ships with the tdb. Note that you will likely have to modify some stuff yourself.
 
-I have created a theos template to simplify the initial project setup, a script to install it (alongside a few required headers) is available [here](https://github.com/opa334/CCSupportModuleTemplate).
+I have created theos templates to simplify the initial project setup, a script to install them (alongside a few required headers) is available [here](https://github.com/opa334/CCSupportTemplates).
 
 Just clone / download the repo and run the install.sh script (you may need to run chmod +x on it first). Note that if you have installed theos inside a directory that you don't own, you will need to use sudo to execute it.
 
