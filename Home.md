@@ -11,7 +11,7 @@ It mainly disables imposed whitelist restrictions and adds /Library/ControlCente
 
 ## Theos Setup
 
-Because we will be using Private Frameworks that are only available in iOS 11, it is important to use a patched sdk, which can be found [here](https://github.com/theos/sdks) or [here]().
+Because we will be using Private Frameworks that are only available in iOS 11, it is important to use a patched sdk, which can be found [here](https://github.com/theos/sdks) or [here](https://github.com/xybp888/iOS-SDKs).
 
 This SDK only appears to work for some people, but not for others. If you can't get it to work, please skip this and the next step and just use the [SiloToggleModule](https://github.com/ioscreatix/SiloToggleModule), which can be compiled by any SDK because it ships with the tdb. Note that you will likely have to modify some stuff yourself.
 
