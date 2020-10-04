@@ -6,10 +6,10 @@ Some Private Frameworks (ControlCenterUI, ControlCenterUIKit, ControlCenterServi
 CCSupport serves as a support tweak for tweak developers to create their own modules for the Control Center.
 It mainly disables imposed whitelist restrictions and adds /Library/ControlCenter/Bundles to the directories from which modules are loaded.
 
+Since Version 1.3, CCSupport also allows developers to create module providers, a module provider is a single bundle that can provide any amount of modules. The main advantage over a regular module is an increased flexibility, for example you can give the user an option to specify how many modules should be provided, or you can provide modules based on runtime contraints.
 
-# Developing Modules
 
-## Theos Setup
+# Theos Setup
 
 Because we will be using Private Frameworks that are only available in iOS 11, it is important to use a patched sdk, which can be found [here](https://github.com/theos/sdks) or [here](https://github.com/xybp888/iOS-SDKs).
 
@@ -18,9 +18,11 @@ I have created theos templates to simplify the initial project setup, a script t
 Just clone / download the repo and run the install.sh script (you may need to run chmod +x on it first). Note that if you have installed theos inside a directory that you don't own, you will need to use sudo to execute it.
 
 
+# Developing Modules
+
 ## Project Setup
 
-After installing the template above, running `nic.pl` should output an additional option to create a Control Center module. Use it to create a new project. I have added comments that should hopefully explain the basics.
+After completing the Theos Setup above, running `nic.pl` should give you an option to create a control center module (`iphone/control_center_module-11up`). Use it to create a new project. I have added comments that should hopefully explain the basics.
 
 Depending on what the goal of your module is, you may want to change the class that your module inherits from, possible classes for that are documented below.
 
@@ -83,3 +85,11 @@ NOTE: Only contains important keys, an example `Info.plist` is provided by the t
 | CCUIContentModule | Use this as a protocol of NSObject to create a custom module from scratch. Check out the [Power Module readme](https://github.com/Muirey03/PowerModule/blob/master/README.md) for more detailed instructions. | Connectivity Module, [Power Module](https://github.com/Muirey03/PowerModule) (Thanks to Muirey03)
 
 NOTE: For more classes you can use, have a look at the headers [here](http://developer.limneos.net/?ios=11.1.2&framework=ControlCenterUIKit.framework).
+
+# Developing Module Providers
+
+## Project Setup
+
+After completing the Theos Setup above, running `nic.pl` should give you an option to create a CCSupport module provider (`iphone/ccsupport_module_provider-11up`). Use it to create a new project. I have added comments that should hopefully explain the basics.
+
+A module provider is essentially a class that conforms to the [CCSModuleProvider](https://gist.github.com/opa334/4f52e37563cc723355167d6dde53c5fb) protocol.
