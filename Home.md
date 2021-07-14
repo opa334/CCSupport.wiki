@@ -17,6 +17,8 @@ I have created theos templates to simplify the initial project setup, a script t
 
 Just clone / download the repo and run the install.sh script (you may need to run chmod +x on it first). Note that if you have installed theos inside a directory that you don't own, you will need to use sudo to execute it.
 
+(The module template is nowadays included inside theos itself, the module provider template is not)
+
 
 # Developing Modules
 
